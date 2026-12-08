@@ -18,4 +18,41 @@ def parse_graph(graph) :
 
 
 def number_vertices(graph):
-    
+    c=0
+    sommets = {}   #On créer un dictionnaire des sommets à partir du graphe (on n'a pas besoin de tester si on a déjà mis le sommet dans le dictionnaire puisqu'on se fiche de la valeur associée)
+    for s in graph :
+        sommets[s]=""
+        for a in graph[s] :
+            sommets[a]=""
+    for s in sommets :
+        c+=1        
+    return c
+
+
+def reachables
+
+
+
+# pour vérifier: doit retourner True
+# ceci n'est pas forcément une bonne idée
+G = {
+    'a': {'b': 7, 'd': 9, 'c': 14},
+    'b': {'d': 10, 'e': 15},
+    'c': {'d': 2, 'f': 9},
+    'd': {'e': 11},
+    'e': {'f': 6},
+    # et on s'arrête là, car 'f' n'a pas d'arête de sortie
+}
+# et ceci doit être True aussi
+
+import json
+
+with open("data/graph-2.json") as f:
+    g2ref = json.load(f) 
+g2ref == parse_graph("data/graph-2.csv")
+# et ceci doit être True aussi
+
+with open("data/graph-3.json") as f:
+    g3ref = json.load(f) 
+g3ref == parse_graph("data/graph-3.csv")
+(   number_vertices(G) == 6 and number_vertices(g2ref) == 6 and number_vertices(g3ref) == 7)     
