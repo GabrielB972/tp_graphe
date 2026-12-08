@@ -44,6 +44,29 @@ def reachables(graph,s):
     return reached
 
 
+def shortest_distance(graph,v1,v2):
+    if v2 not in reachables(graph,v1) :  #Avant de trouver le plus court chemin on vérifie qu'un chemin existe
+        return None
+    distance = {}   #On créer un dictionnaire des sommets à partir du graphe oùon met la distance à v1 initialement (à priori +infini) qu'on modélisera par None pour ne pas importer math
+        for s in graph :
+            sommets[s]= None
+    sommets[v1]=0 #On initialise
+    file_prio=[(v1,0)] #On initialise la file de priorité avec chaque élément dedans constitué de (sommet,distance à v1)
+    while len(file_prio)>0:
+        s,dist=file_prio.pop(0)
+        if s in graph :
+            for v in graph[s] :
+                if distance[v]==None :
+                    distance[v]=dist+graph[s][v]  #Calcul de la distance à v1 par le point s
+                elif distance[v]> dist+graph[s][v] :
+                    distance[v]=dist+graph[s][v]
+
+
+
+
+
+
+
 
 
 # pour vérifier: doit retourner True
