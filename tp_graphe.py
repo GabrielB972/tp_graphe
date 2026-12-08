@@ -29,7 +29,20 @@ def number_vertices(graph):
     return c
 
 
-def reachables
+def reachables(graph,s):
+    reached=set()   #Résultat ie notre set de sommets
+    reached.add(s)
+    visit=[]    #Liste des sommets futurs à visiter
+    visit.append(s)
+    while len(visit)>0 :
+        d=visit.pop(0)
+        if d in graph :
+            for a in graph[d] :
+                if a not in reached :   #Si le sommet a déjà été visité où est déjà marqué comme à visiter rien ne sert de le rajouter (certifie qu'on ne se perdra pas dans des cycles)
+                    visit.append(a)    #Le sommet a est atteignable il va donc falloir le visiter on l'ajoute donc aux sommets à visiter    
+                    reached.add(a)      #Même s'il n'a pas encore été atteint il le sera donc on l'ajoute aux sommets atteignables
+    return reached
+
 
 
 
@@ -55,4 +68,30 @@ g2ref == parse_graph("data/graph-2.csv")
 with open("data/graph-3.json") as f:
     g3ref = json.load(f) 
 g3ref == parse_graph("data/graph-3.csv")
-(   number_vertices(G) == 6 and number_vertices(g2ref) == 6 and number_vertices(g3ref) == 7)     
+(   number_vertices(G) == 6 and number_vertices(g2ref) == 6 and number_vertices(g3ref) == 7)
+
+# un graphe voisin de notre graphe témoin, mais avec des boucles
+# parce que sinon c'est pas drôle
+
+reach = parse_graph("data/reach.csv")
+# pareil sur le graphe témoin du départ
+# on énumère à la main les sommets à tester 
+# et les résultats attendus
+
+G_expected_reachables = [
+    ('a', {'a', 'b', 'c', 'd', 'e', 'f'}),
+    ('b', {'b', 'd', 'e', 'f'}),
+    ('c', {'c', 'd', 'e', 'f'}),
+    ('d', {'d', 'e', 'f'}),
+    ('e', {'e', 'f'}),
+    ('f', {'f'}),
+]
+
+# on vérifie pour chacun qu'on
+# obtient bien le résultat attendu
+for (vertex, expected_reachables) in G_expected_reachables:
+    computed = reachables(G, vertex)
+    if computed != expected_reachables:
+        print(f"ERROR since {vertex}: found {computed} != {expected_reachables}")
+    else:
+        print(f"OK since {vertex} → {computed}")
