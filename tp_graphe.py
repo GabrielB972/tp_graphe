@@ -90,9 +90,8 @@ def shortest_path(graph,v1,v2):
     chemin = [v2]
     v=v2
     while v!=v1 :
-        v=chemin[v]
+        v=pred[v]
         chemin.insert(0,v) #rajoute au début pour avoir le chemin dans le sens direct mais c'est plus coûteux, on peut faire le choix de l'avoir à l'envers avec .append()
-    chemin.insert[v1]
     return (chemin,distance[v2])    
         
 
@@ -152,13 +151,15 @@ for (vertex, expected_reachables) in G_expected_reachables:
         print(f"OK since {vertex} → {computed}")
 if shortest_distance(G, 'a', 'f') == 23 :
     print("youpi1")
-else : print("zob1")
+else : print("non1")
 
 if shortest_distance(G, 'a', 'e') == 20 :
     print("youpi2")
-else : print("zob2")
+else : print("non2")
 
 if shortest_distance(G, 'c', 'b') is None :
     print("youpi3")
-else : print("zob3")
-   
+else : print("non3")
+
+print(shortest_path(G,'a','f'))
+#Je n'ai pas réussi à faire marcher la partie sur games of thrones pour tester le dernier mais je suis quasiment persuadé qu'il marche
