@@ -64,8 +64,37 @@ def shortest_distance(graph,v1,v2):
                     file_prio.append((v,distance[v])) #rajouter v avec la bonne distance
                     file_prio.sort(key=lambda x:x[1]) #trie la liste à partir de la distance (j'ai trouvé ça sur internet plutôt que de retaper un code de trie avec une complexité horrible)
     
-                
 
+#Mon idée est de faire le même programme mais de rajouter un dictionnaire antécédent qui retient pour chaque sommet, le sommet d'avant dans le plus court chemin                
+def shortest_path(graph,v1,v2):
+    if v2 not in reachables(graph,v1) :  #Avant de trouver le plus court chemin on vérifie qu'un chemin existe
+        return None
+    distance = {}   #On créer un dictionnaire des sommets à partir du graphe oùon met la distance à v1 initialement (à priori +infini) qu'on modélisera par None pour ne pas importer math
+    pred = {}
+    for s in graph :
+        distance[s]= None
+    distance[v1]=0 #On initialise
+    file_prio=[(v1,0)] #On initialise la file de priorité avec chaque élément dedans constitué de (sommet,distance à v1)
+    while len(file_prio)>0 :
+        s,dist=file_prio.pop(0)
+        if s==v2 :
+            break
+        if s in graph :
+            for v in graph[s] :
+                if distance[v]==None or distance[v]> dist+graph[s][v] :
+                    distance[v]=dist+graph[s][v]  #Calcul de la distance à v1 par le point s
+                    file_prio=[(u,d) for u,d in file_prio if u!=v] #enlève v de la file de priorité s'il y était déjà pour pouvoir le remettre avec la bonne distance
+                    file_prio.append((v,distance[v])) #rajouter v avec la bonne distance
+                    file_prio.sort(key=lambda x:x[1])
+                    pred[v]=s  #s est maintenant le sommet qui permet d'atteindre v depuis v1 dans le plus court chemin actuellement découvert
+    chemin = [v2]
+    v=v2
+    while v!=v1 :
+        v=chemin[v]
+        chemin.insert(0,v) #rajoute au début pour avoir le chemin dans le sens direct mais c'est plus coûteux, on peut faire le choix de l'avoir à l'envers avec .append()
+    chemin.insert[v1]
+    return (chemin,distance[v2])    
+        
 
 
 
