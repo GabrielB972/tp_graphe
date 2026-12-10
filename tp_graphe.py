@@ -48,18 +48,23 @@ def shortest_distance(graph,v1,v2):
     if v2 not in reachables(graph,v1) :  #Avant de trouver le plus court chemin on vérifie qu'un chemin existe
         return None
     distance = {}   #On créer un dictionnaire des sommets à partir du graphe oùon met la distance à v1 initialement (à priori +infini) qu'on modélisera par None pour ne pas importer math
-        for s in graph :
-            sommets[s]= None
-    sommets[v1]=0 #On initialise
+    for s in graph :
+        distance[s]= None
+    distance[v1]=0 #On initialise
     file_prio=[(v1,0)] #On initialise la file de priorité avec chaque élément dedans constitué de (sommet,distance à v1)
-    while len(file_prio)>0:
+    while len(file_prio)>0 :
         s,dist=file_prio.pop(0)
+        if s==v2 :
+            return dist
         if s in graph :
             for v in graph[s] :
-                if distance[v]==None :
+                if distance[v]==None or distance[v]> dist+graph[s][v] :
                     distance[v]=dist+graph[s][v]  #Calcul de la distance à v1 par le point s
-                elif distance[v]> dist+graph[s][v] :
-                    distance[v]=dist+graph[s][v]
+                    file_prio=[(u,d) for u,d in file_prio if u!=v] #enlève v de la file de priorité s'il y était déjà pour pouvoir le remettre avec la bonne distance
+                    file_prio.append((v,distance[v])) #rajouter v avec la bonne distance
+                    file_prio.sort(key=lambda x:x[1]) #trie la liste à partir de la distance (j'ai trouvé ça sur internet plutôt que de retaper un code de trie avec une complexité horrible)
+    
+                
 
 
 
@@ -71,14 +76,12 @@ def shortest_distance(graph,v1,v2):
 
 # pour vérifier: doit retourner True
 # ceci n'est pas forcément une bonne idée
-G = {
-    'a': {'b': 7, 'd': 9, 'c': 14},
-    'b': {'d': 10, 'e': 15},
-    'c': {'d': 2, 'f': 9},
-    'd': {'e': 11},
-    'e': {'f': 6},
-    # et on s'arrête là, car 'f' n'a pas d'arête de sortie
-}
+G = {'a': {'b': 7, 'd': 9, 'c': 14},
+ 'b': {'d': 10, 'e': 15},
+ 'c': {'d': 2, 'f': 9},
+ 'd': {'e': 11},
+ 'e': {'f': 6},
+ 'f': {}}
 # et ceci doit être True aussi
 
 import json
@@ -118,3 +121,15 @@ for (vertex, expected_reachables) in G_expected_reachables:
         print(f"ERROR since {vertex}: found {computed} != {expected_reachables}")
     else:
         print(f"OK since {vertex} → {computed}")
+if shortest_distance(G, 'a', 'f') == 23 :
+    print("youpi1")
+else : print("zob1")
+
+if shortest_distance(G, 'a', 'e') == 20 :
+    print("youpi2")
+else : print("zob2")
+
+if shortest_distance(G, 'c', 'b') is None :
+    print("youpi3")
+else : print("zob3")
+   
